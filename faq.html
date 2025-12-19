@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntas Frecuentes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-top: 0;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      font-size: 16px;
+    }
+    .categoria {
+      margin-top: 25px;
+    }
+    .faq {
+      margin: 10px 0;
+      padding: 10px;
+      border-left: 4px solid #4a6cf7;
+      background: #f9f9ff;
+    }
+    .faq strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Preguntas Frecuentes</h1>
+    <p>Buscá una pregunta o palabra clave:</p>
+
+    <input type="text" id="buscador" placeholder="Ej: contraseña, permisos, proveedor..." onkeyup="filtrar()" />
+
+    <div id="faqs"></div>
+  </div>
+
+  <script>
+    const datos = [
+      {
+        categoria: "Usuarios y accesos",
+        pregunta: "¿Cómo solicito un alta de usuario?",
+        respuesta: "Debés completar el formulario de solicitud de alta disponible en el portal institucional."
+      },
+      {
+        categoria: "Usuarios y accesos",
+        pregunta: "¿Cómo solicito un cambio de permisos?",
+        respuesta: "El pedido debe realizarlo el responsable del área mediante el circuito formal de autorizaciones."
+      },
+      {
+        categoria: "Problemas técnicos",
+        pregunta: "El sistema no funciona correctamente",
+        respuesta: "Si el inconveniente no es atribuible al usuario, se debe informar a Sistemas para su verificación."
+      },
+      {
+        categoria: "Proveedores",
+        pregunta: "¿Cómo me registro como proveedor?",
+        respuesta: "Ingresá al portal, seleccioná \"Quiero ser proveedor\" y validá tu identidad con Mi Argentina o ARCA."
+      }
+    ];
+
+    function mostrar(lista) {
+      const contenedor = document.getElementById("faqs");
+      contenedor.innerHTML = "";
+
+      const categorias = [...new Set(lista.map(d => d.categoria))];
+
+      categorias.forEach(cat => {
+        const divCat = document.createElement("div");
+        divCat.className = "categoria";
+        divCat.innerHTML = `<h2>${cat}</h2>`;
+
+        lista.filter(d => d.categoria === cat).forEach(item => {
+          const faq = document.createElement("div");
+          faq.className = "faq";
+          faq.innerHTML = `<strong>${item.pregunta}</strong><span>${item.respuesta}</span>`;
+          divCat.appendChild(faq);
+        });
+
+        contenedor.appendChild(divCat);
+      });
+    }
+
+    function filtrar() {
+      const texto = document.getElementById("buscador").value.toLowerCase();
+      const filtrado = datos.filter(d =>
+        d.pregunta.toLowerCase().includes(texto) ||
+        d.respuesta.toLowerCase().includes(texto) ||
+        d.categoria.toLowerCase().includes(texto)
+      );
+      mostrar(filtrado);
+    }
+
+    mostrar(datos);
+  </script>
+</body>
+</html>
